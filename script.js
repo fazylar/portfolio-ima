@@ -135,7 +135,7 @@ const portfolioData = {
     instagram: '@fatimanurull',
     links: [
       { label: 'CREATIVE CV →', url: '' },
-      { label: 'ATS CV →', url: '' },
+      { label: 'ATS CV →', url: 'https://drive.google.com/file/d/1-Blo41dJFDmDebApXRjH-dr3_3_3Z-p7/view?usp=drive_link' },
       { label: 'LINKEDIN →', url: 'https://www.linkedin.com/in/fatimahnurullatifah/' },
       { label: 'LETTERBOXD →', url: 'https://letterboxd.com/fazylar/' }
     ]
