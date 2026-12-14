@@ -127,6 +127,104 @@ const portfolioData = {
       }
     ]
   },
+  skills: {
+    // Opsional: isi `icon` dengan path gambar ikon (mis. 'assets/icons/ps.png') kalau sudah upload.
+    // Jika dikosongkan, otomatis tampil badge monogram inisial dengan warna khas tiap tool.
+    softwareStrip: [
+     {
+        name: 'Affinity Designer',
+        shortCode: 'Ad',
+        accent: '#1b72be',
+        role: 'Precision Vector & Editorial Work',
+        level: 'DESIGN TOOL',
+        note: 'Crisp vector artwork, print-ready layouts, and structured graphic assets.',
+        icon: ''
+      },
+      {
+        name: 'Figma',
+        shortCode: 'Fg',
+        accent: '#f24e1e',
+        role: 'Wireframing, Moodboards & Interactive Layout',
+        level: 'DESIGN & UI',
+        note: 'Structuring visual boards, layout systems, and interactive web prototypes.',
+        icon: ''
+      },
+      {
+        name: 'Canva',
+        shortCode: 'Cv',
+        accent: '#00c4cc',
+        role: 'Fast Campaign Decks & Social Formats',
+        level: 'FAST TURNAROUND',
+        note: 'Rapid pitch decks, campaign rollouts, and adaptable visual formats.',
+        icon: ''
+      },
+      {
+        name: 'Visual Studio Code',
+        shortCode: 'VS',
+        accent: '#007acc',
+        role: 'Front-End Web & Interactive Prototypes',
+        level: 'WEB & CODE',
+        note: 'Writing and organizing HTML, CSS, JavaScript, and interactive web builds.',
+        icon: ''
+      },
+      {
+        name: 'Google Workspace',
+        shortCode: 'GW',
+        accent: '#34a853',
+        role: 'Call Sheets, Schedules, Budgets & Docs',
+        level: 'PRODUCTION OPS',
+        note: 'Managing shooting schedules, production breakdowns, tracking sheets, and team docs.',
+        icon: ''
+      },
+      {
+        name: 'CapCut',
+        shortCode: 'Cc',
+        accent: '#e6c79c',
+        role: 'Pacing Cuts, Reels & Short-Form Edits',
+        level: 'VIDEO EDITING',
+        note: 'Quick assembly cuts, rhythm-driven social edits, captions, and visual pacing.',
+        icon: ''
+      },
+      {
+        name: 'Snapseed',
+        shortCode: 'Sn',
+        accent: '#d48a84',
+        role: 'Mobile Color Polish & Quick Tone Adjustments',
+        level: 'PHOTO POLISH',
+        note: 'Fast tonal balance, selective light tweaks, and mobile-first photo finishing.',
+        icon: ''
+      }
+    ],
+    skillGroups: [
+      {
+        category: 'PRODUCTION & DIRECTION',
+        items: [
+          { name: 'Directing', detail: 'Visual tone, pacing, blocking & talent guidance' },
+          { name: 'Producing & Line Producing', detail: 'Logistics, scheduling, resource flow & on-set problem solving' },
+          { name: 'Assistant Directing (AD)', detail: 'Shooting schedules, cues & scene momentum on set' },
+          { name: 'Assistant Producing (AP)', detail: 'Pre-production prep & crew-production alignment' },
+          { name: 'Art & Wardrobe Direction', detail: 'Set look, props & costume alignment with story mood' }
+        ]
+      },
+      {
+        category: 'CAMERA & VISUAL STORYTELLING',
+        items: [
+          { name: 'Visual Storytelling', detail: 'Framing, emotion, and narrative rhythm through image' },
+          { name: 'Editorial & Campaign Photography', detail: 'Artist campaigns, concept shoots & commercial stills' },
+          { name: 'Cinematography Support', detail: 'Camera movement, composition & lighting collaboration' },
+          { name: 'Graphic & Layout Design', detail: 'Posters, visual identity & campaign collateral' }
+        ]
+      },
+      {
+        category: 'ON-SET & TEAMWORK',
+        items: [
+          { name: 'Cross-Department Coordination', detail: 'Keeping creative vision and logistics in sync' },
+          { name: 'Problem-Solving Under Pressure', detail: 'Practical adjustments when set conditions shift' },
+          { name: 'Time & Schedule Discipline', detail: 'Protecting call times and production milestones' }
+        ]
+      }
+    ]
+  },
   profile: {
     name: 'Fatimah Nurul Latifah',
     role: 'Film & Photography • Directing, Producing, Production & Visual Storytelling',
@@ -134,30 +232,101 @@ const portfolioData = {
     email: 'fatimanurullatifah@gmail.com',
     instagram: '@fatimanurull',
     links: [
-      { label: 'CREATIVE CV →', url: '' },
-      { label: 'ATS CV →', url: 'https://drive.google.com/file/d/1-Blo41dJFDmDebApXRjH-dr3_3_3Z-p7/view?usp=drive_link' },
-      { label: 'LINKEDIN →', url: 'https://www.linkedin.com/in/fatimahnurullatifah/' },
-      { label: 'LETTERBOXD →', url: 'https://letterboxd.com/fazylar/' }
+      { label: 'CREATIVE CV', url: 'https://drive.google.com/file/d/1-Blo41dJFDmDebApXRjH-dr3_3_3Z-p7/view?usp=sharing' },
+      { label: 'ATS CV', url: 'https://drive.google.com/file/d/1-Blo41dJFDmDebApXRjH-dr3_3_3Z-p7/view?usp=sharing' },
+      { label: 'LINKEDIN', url: 'https://www.linkedin.com/in/fatimahnurullatifah/' },
+      { label: 'LETTERBOXD', url: 'https://letterboxd.com/fazylar/' }
+    ]
+  },
+  dossier: {
+    longBio: 'I am Fatimah Nurul Latifah, a Media Production student at Universitas Indonesia drawn to the space where emotional intimacy meets practical production discipline. Across short films, campaign shoots, and visual design projects, I enjoy shaping how a story feels on screen as much as organizing how it gets made on set.',
+    secondaryBio: 'Whether stepping into directing, producing, line producing, assistant directing/producing, or art direction, my goal is to keep creative intent sharp while building calm, clear workflows for everyone involved.',
+    profileMeta: [
+      { label: 'PROGRAM', value: 'Media Production — Universitas Indonesia' },
+      { label: 'BASE', value: 'Bogor / Depok, Indonesia' },
+      { label: 'PRIMARY ROLES', value: 'Director • Producer • AD/AP' },
+      { label: 'MEDIUMS', value: 'Short Film • Campaign Photo • Visual Design' }
+    ],
+    setStrengths: [
+      { label: 'CREATIVE VISION', value: 'Tone, pacing, framing & visual cohesion' },
+      { label: 'SET LOGISTICS', value: 'Schedules, call flow & resource coordination' },
+      { label: 'ADAPTABILITY', value: 'Switching roles smoothly when production needs shift' }
+    ],
+    quote: {
+      text: 'Good cinema does not just show what happens in a scene; it holds onto the quiet weight that lingers after the cut.',
+      caption: 'PERSONAL NOTE // ON VISUAL STORYTELLING & SET CRAFT'
+    },
+favoriteFilms: [
+      {
+        title: 'Aftersun',
+        year: '2022',
+        subtitle: 'Dir. Charlotte Wells',
+        poster: 'assets/favorites/aftersun.jpg',
+        note: 'Intimate memory and visual subtext crafted through subtle framing and sound cues.'
+      },
+      {
+        title: 'Black Swan',
+        year: '2010',
+        subtitle: 'Dir. Darren Aronofsky',
+        poster: 'assets/favorites/black-swan.jpg',
+        note: 'Obsession, physical tension, and psychological pressure told through sharp framing and pacing.'
+      },
+      {
+        title: 'Anatomy of a Fall',
+        year: '2023',
+        subtitle: 'Dir. Justine Triet',
+        poster: 'assets/favorites/anatomy-of-a-fall.jpg',
+        note: 'Layered truth, sharp dialogue, and quiet tension where every detail carries weight.'
+      },
+      {
+        title: 'So We Put Goldfish in the Pool',
+        year: 'SHORT FILM',
+        subtitle: 'Dir. Makoto Nagahisa',
+        poster: 'assets/favorites/we-put-goldfish-in-the-pool.jpg',
+        note: 'Playful, kinetic visual storytelling that stays unforgettable in a short runtime.'
+      }
+    ],
+    favoriteDirectors: [
+      {
+        name: 'Charlotte Wells',
+        tag: 'DIRECTOR',
+        subtitle: 'Intimate Memory & Visual Subtext',
+        photo: 'assets/directors/charlotte-wells.jpg',
+        note: 'Inspires how subtle framing, sound cues, and small visual details carry emotional weight.'
+      },
+      {
+        name: 'Park Chan-wook',
+        tag: 'DIRECTOR',
+        subtitle: 'Precision Framing, Sound & Visual Tension',
+        photo: 'assets/directors/park-chan-wook.jpg',
+        note: 'Inspires deliberate camera moves, stylized atmosphere, and strong visual storytelling.'
+      },
+      {
+        name: 'Yandy Laurens',
+        tag: 'DIRECTOR',
+        subtitle: 'Grounded Emotion & Human Relationships',
+        photo: 'assets/directors/yandy-laurens.jpg',
+        note: 'Inspires natural emotional beats, warmth, and intimate character dynamics.'
+      }
     ]
   },
   guide: [
     {
       title: '01. INTERACTIVE DESK OBJECTS',
-      desc: 'Click desk items to jump to sections, open Photography Slides, check About/CV, or spin the vinyl to play background music.'
+      desc: 'Click desk items to jump to scenes, open About Page via the ID Card, view Photography Slides, or spin the vinyl for background music.'
     },
     {
-      title: '02. CLICK & KEYBOARD NAVIGATION',
-      desc: 'Click directly on posters, tabs, or previews—or press ← / → arrow keys—to bounce between items effortlessly.'
+      title: '02. ARC DECK & SOFTWARE STRIP',
+      desc: 'Click cards or dots on the film deck, or click software icons on the maroon strip to inspect tools and production skills.'
     },
     {
-      title: '03. EXPERIMENTAL & DESIGN ARCHIVE',
-      desc: 'Switch between board game and design works inside Experimental & Design, or open Photography Slides for full contact sheets.'
+      title: '03. KEYBOARD & VIEWFINDER CONTROLS',
+      desc: 'Use Left / Right arrow keys to step through active reels, and toggle REC or 2.39:1 in the top bar for cinema framing.'
     }
   ]
 };
 
 // --- OPTIONAL UPLOADED SFX HOOK ---
-// Upload optional sound files to assets/sfx-click.mp3 and assets/sfx-slide.mp3 if desired.
 const sfxFiles = {
   click: 'assets/sfx-click.mp3',
   slide: 'assets/sfx-slide.mp3'
@@ -230,7 +399,7 @@ function triggerCutAndNavigate(labelText, url) {
   });
 }
 
-// --- 4. POP-UP MODAL & WELCOME SCREEN ---
+// --- 4. POP-UP MODAL (WELCOME & GUIDE) ---
 const infoModalOverlay = document.getElementById('info-modal-overlay');
 const infoModalContent = document.getElementById('info-modal-content');
 const infoCloseBtn = document.getElementById('info-close-btn');
@@ -250,26 +419,17 @@ function openWelcomeModal() {
   if (!infoModalOverlay || !infoModalContent) return;
   infoModalContent.innerHTML = `
     <span class="modal-kicker">HI! I'M FATIMAH NURUL LATIFAH AND...</span>
-    <h2 id="info-modal-title">WELCOME TO MY  PORTFOLIO </h2>
+    <h2 id="info-modal-title">WELCOME TO MY PORTFOLIO</h2>
     <p class="modal-bio">
-      Step into Fatimah Nurul Latifah’s journey. Click any desk object, tap reels directly, or use ← / → arrow keys to cue the next frame.
+      Step into Fatimah Nurul Latifah’s journey. Click any desk object, tap reels or arc cards directly, or use keyboard left/right arrows to cue the next frame.
     </p>
     <div class="welcome-actions">
-      <button type="button" class="filter-btn is-active" id="welcome-music-btn">LET'S GO ♪</button>
+      <button type="button" class="filter-btn is-active" id="welcome-music-btn">LET'S GO</button>
     </div>
   `;
   infoModalOverlay.classList.add('is-active');
 
-  const enterBtn = document.getElementById('welcome-enter-btn');
   const musicEnterBtn = document.getElementById('welcome-music-btn');
-
-  if (enterBtn) {
-    enterBtn.addEventListener('click', () => {
-      playSfx('click');
-      closeInfoModal();
-    });
-  }
-
   if (musicEnterBtn) {
     musicEnterBtn.addEventListener('click', () => {
       if (!isPlayingMusic) toggleMusicState();
@@ -281,21 +441,7 @@ function openWelcomeModal() {
 function openInfoModal(type) {
   if (!infoModalOverlay || !infoModalContent) return;
 
-  if (type === 'about') {
-    const p = portfolioData.profile;
-    triggerCutEffect('ABOUT & DOSSIER', () => {
-      infoModalContent.innerHTML = `
-        <span class="modal-kicker">ID CARD // CREW DOSSIER</span>
-        <h2 id="info-modal-title">About, CV &amp; Profiles</h2>
-        <div class="modal-name">${p.name}</div>
-        <div class="modal-role">${p.role}</div>
-        <p class="modal-bio">${p.bio}</p>
-        <span class="modal-section-label">DOCUMENTS &amp; SOCIAL PROFILES</span>
-        <div class="modal-links">${buildProfileLinksHtml(p.links)}</div>
-      `;
-      infoModalOverlay.classList.add('is-active');
-    });
-  } else if (type === 'guide') {
+  if (type === 'guide') {
     triggerCutEffect('WEB GUIDE', () => {
       const guideItemsHtml = portfolioData.guide
         .map((g) => `<div class="guide-item"><strong>${g.title}</strong><p>${g.desc}</p></div>`)
@@ -339,11 +485,11 @@ function buildActionCtaHtml(item, compact = false) {
   const targetUrl = item.galleryUrl || item.pageUrl || item.link || '';
   const isInternal = Boolean(item.galleryUrl || item.pageUrl);
   const label = item.galleryUrl
-    ? (compact ? 'SLIDES →' : 'OPEN SLIDES →')
+    ? (compact ? 'SLIDES' : 'OPEN SLIDES')
     : item.pageUrl
-      ? (compact ? 'OPEN →' : 'OPEN PAGE →')
+      ? (compact ? 'OPEN' : 'OPEN PAGE')
       : item.link
-        ? (compact ? 'WATCH →' : 'OPEN PROJECT →')
+        ? (compact ? 'WATCH' : 'OPEN PROJECT')
         : '';
 
   if (!targetUrl) return '';
@@ -353,7 +499,7 @@ function buildActionCtaHtml(item, compact = false) {
   return `<a class="pill-cta" href="${targetUrl}" target="_blank" rel="noopener noreferrer">${label}</a>`;
 }
 
-// --- 6. INTERACTIVE SPOTLIGHT CAROUSEL (FILM) ---
+// --- 6. FAN / ARC DECK CAROUSEL (FILM) ---
 const spotlightState = {
   film: 0
 };
@@ -391,43 +537,75 @@ function renderSpotlightCarousel(sectionKey, containerId, defaultBadge, slideDir
   spotlightState[sectionKey] = cur;
 
   const len = list.length;
-  const prevIdx = (cur - 1 + len) % len;
-  const nextIdx = (cur + 1) % len;
+  const maxFan = Math.min(5, len);
+  const half = Math.floor(maxFan / 2);
 
-  const slots = len >= 3
-    ? [
-        { item: list[prevIdx], idx: prevIdx, roleClass: 'is-side' },
-        { item: list[cur], idx: cur, roleClass: 'is-center' },
-        { item: list[nextIdx], idx: nextIdx, roleClass: 'is-side' }
-      ]
-    : list.map((item, idx) => ({
-        item,
-        idx,
-        roleClass: idx === cur ? 'is-center' : 'is-side'
-      }));
+  const fanSlots = [];
+  for (let offset = -half; offset <= half; offset += 1) {
+    const idx = (cur + offset + len) % len;
+    fanSlots.push({
+      item: list[idx],
+      idx,
+      offset,
+      isCenter: offset === 0
+    });
+  }
 
   const active = list[cur];
   const ctaHtml = buildActionCtaHtml(active, false);
   const slideClass = slideDir === 'prev' ? 'is-sliding-prev' : 'is-sliding-next';
 
+  const dotsHtml = list
+    .map(
+      (item, i) => `
+      <button type="button" class="deck-dot ${i === cur ? 'is-active' : ''}" data-dot-idx="${i}" aria-label="Select ${item.name}"></button>
+    `
+    )
+    .join('');
+
   stage.innerHTML = `
-    <div class="carousel-row ${slideClass}">
-      ${slots
-        .map(
-          (s) => `
-          <div class="poster-slot ${s.roleClass}" data-idx="${s.idx}">
-            ${s.item.media ? `<img src="${s.item.media}" alt="${s.item.name}" loading="lazy">` : ''}
-            <div class="poster-scrim">
-              <div class="poster-slot-tag">${s.item.tag || defaultBadge} ${s.item.year ? `• ${s.item.year}` : ''}</div>
-              <div class="poster-slot-title">${s.item.name}</div>
+    <div class="arc-deck ${slideClass}">
+      ${fanSlots
+        .map((s) => {
+          const absOff = Math.abs(s.offset);
+          const rotDeg = s.offset * 6.5;
+          const shiftX = s.offset * 14;
+          const dropY = absOff === 0 ? 0 : absOff === 1 ? 18 : 34;
+          const scaleVal = absOff === 0 ? 1 : absOff === 1 ? 0.88 : 0.78;
+          const zIndex = 10 - absOff;
+          const dimOpacity = absOff === 0 ? 1 : absOff === 1 ? 0.78 : 0.52;
+
+          return `
+            <div
+              class="poster-slot ${s.isCenter ? 'is-center' : 'is-side'}"
+              data-idx="${s.idx}"
+              style="
+                --rot: ${rotDeg}deg;
+                --tx: ${shiftX}%;
+                --ty: ${dropY}px;
+                --sc: ${scaleVal};
+                z-index: ${zIndex};
+                opacity: ${dimOpacity};
+              "
+            >
+              ${s.item.media ? `<img src="${s.item.media}" alt="${s.item.name}" loading="lazy">` : ''}
+              <div class="poster-scrim">
+                <div class="poster-slot-tag">${s.item.tag || defaultBadge} ${s.item.year ? `• ${s.item.year}` : ''}</div>
+                <div class="poster-slot-title">${s.item.name}</div>
+              </div>
             </div>
-          </div>
-        `
-        )
+          `;
+        })
         .join('')}
     </div>
+
+    <div class="deck-indicator-row">
+      <div class="deck-dots">${dotsHtml}</div>
+      <span class="deck-active-caption"><strong>${active.name}</strong> — ${active.role}</span>
+    </div>
+
     <div class="quick-bar">
-      <span class="quick-cue">${String(cur + 1).padStart(2, '0')} / ${String(len).padStart(2, '0')} • CLICK POSTER OR ← / →</span>
+      <span class="quick-cue">${String(cur + 1).padStart(2, '0')} / ${String(len).padStart(2, '0')} • TAP CARD OR DOTS TO FLIP</span>
       <div class="quick-actions">${ctaHtml}</div>
     </div>
   `;
@@ -444,7 +622,19 @@ function renderSpotlightCarousel(sectionKey, containerId, defaultBadge, slideDir
         stepSpotlightCarousel(sectionKey, 1);
         return;
       }
-      const dir = targetIdx === prevIdx ? 'prev' : 'next';
+      const dir = targetIdx < cur ? 'prev' : 'next';
+      spotlightState[sectionKey] = targetIdx;
+      addStylePoints(5);
+      playSfx('slide');
+      renderSpotlightCarousel(sectionKey, containerId, defaultBadge, dir);
+    });
+  });
+
+  stage.querySelectorAll('.deck-dot').forEach((dotEl) => {
+    dotEl.addEventListener('click', () => {
+      lastFocusedSection = sectionKey;
+      const targetIdx = Number(dotEl.dataset.dotIdx);
+      const dir = targetIdx < cur ? 'prev' : 'next';
       spotlightState[sectionKey] = targetIdx;
       addStylePoints(5);
       playSfx('slide');
@@ -490,8 +680,8 @@ function renderInteractiveSelector(sectionKey, containerId, defaultBadge) {
   const ctaHtml = buildActionCtaHtml(active, false);
 
   const previewHtml = active.media
-    ? `<div class="selector-preview-box is-bouncing" title="Click to next item"><img src="${active.media}" alt="${active.name}" loading="lazy"></div>`
-    : `<div class="selector-preview-box selector-placeholder-box is-bouncing" title="Click to next item"><span>${active.tag || defaultBadge} // ${active.name}</span></div>`;
+    ? `<div class="selector-preview-box is-bouncing" title="Click to cue next item"><img src="${active.media}" alt="${active.name}" loading="lazy"></div>`
+    : `<div class="selector-preview-box selector-placeholder-box is-bouncing" title="Click to cue next item"><span>${active.tag || defaultBadge} // ${active.name}</span></div>`;
 
   container.innerHTML = `
     <div class="selector-pills">
@@ -510,7 +700,7 @@ function renderInteractiveSelector(sectionKey, containerId, defaultBadge) {
     ${previewHtml}
 
     <div class="quick-bar">
-      <span class="quick-cue">${String(cur + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')} • CLICK TAB / PREVIEW OR ← / →</span>
+      <span class="quick-cue">${String(cur + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')} • TAP TAB OR FRAME TO CYCLE</span>
       <div class="quick-actions">${ctaHtml}</div>
     </div>
   `;
@@ -538,7 +728,144 @@ function renderInteractiveSelector(sectionKey, containerId, defaultBadge) {
   }
 }
 
-// --- 8. FILTER BAR, PROJECT GRID & CONTACT ---
+// --- 8. SOFTWARE STRIP & SKILL DECK NAVIGATOR ---
+let activeSoftwareIdx = 0;
+let activeSkillGroup = 'ALL';
+
+function stepSoftwareStrip(delta) {
+  const tools = portfolioData.skills.softwareStrip || [];
+  if (!tools.length) return;
+  activeSoftwareIdx = (activeSoftwareIdx + delta + tools.length) % tools.length;
+  addStylePoints(5);
+  playSfx('slide');
+  renderSkillsNavigator();
+}
+
+function renderSkillsNavigator() {
+  const stage = document.getElementById('skill-deck-stage');
+  const filterBar = document.getElementById('skill-category-bar');
+  if (!stage) return;
+
+  const tools = portfolioData.skills.softwareStrip || [];
+  const groups = portfolioData.skills.skillGroups || [];
+  const categories = ['ALL', ...groups.map((g) => g.category)];
+
+  if (filterBar) {
+    filterBar.innerHTML = categories
+      .map(
+        (cat) => `
+        <button type="button" class="filter-btn ${activeSkillGroup === cat ? 'is-active' : ''}" data-skill-cat="${cat}">${cat}</button>
+      `
+      )
+      .join('');
+
+    filterBar.querySelectorAll('button[data-skill-cat]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeSkillGroup = btn.dataset.skillCat;
+        addStylePoints(10);
+        playSfx('click');
+        renderSkillsNavigator();
+      });
+    });
+  }
+
+  const currentTool = tools[activeSoftwareIdx] || tools[0];
+  const visibleGroups = groups.filter((g) => activeSkillGroup === 'ALL' || g.category === activeSkillGroup);
+
+  const stripItemsHtml = tools
+    .map((tool, i) => {
+      const isActive = i === activeSoftwareIdx;
+      const visual = tool.icon
+        ? `<img src="${tool.icon}" alt="${tool.name}" loading="lazy">`
+        : `<span class="sw-monogram" style="--sw-accent:${tool.accent || '#ff5a2c'}">${tool.shortCode || tool.name.slice(0, 2).toUpperCase()}</span>`;
+
+      return `
+        <button
+          type="button"
+          class="sw-icon-btn ${isActive ? 'is-active' : ''}"
+          data-sw-idx="${i}"
+          aria-label="${tool.name}"
+          title="${tool.name}"
+        >
+          ${visual}
+          <span class="sw-mini-label">${tool.name.split(' ')[0]}</span>
+        </button>
+      `;
+    })
+    .join('');
+
+  const skillColumnsHtml = visibleGroups
+    .map(
+      (grp) => `
+      <div class="skill-group-card">
+        <div class="skill-group-head">${grp.category}</div>
+        <div class="skill-chip-list">
+          ${grp.items
+            .map(
+              (sk) => `
+              <div class="skill-chip">
+                <strong>${sk.name}</strong>
+                <span>${sk.detail}</span>
+              </div>
+            `
+            )
+            .join('')}
+        </div>
+      </div>
+    `
+    )
+    .join('');
+
+  stage.innerHTML = `
+    <div class="sw-banner-wrap">
+      <div class="sw-banner-kicker">SOFTWARE SKILL // CLICK ICON TO INSPECT</div>
+      <div class="sw-maroon-strip">
+        <button type="button" class="sw-nav-orb" id="sw-prev-btn" aria-label="Previous software">PREV</button>
+        <div class="sw-icon-row">${stripItemsHtml}</div>
+        <button type="button" class="sw-nav-orb" id="sw-next-btn" aria-label="Next software">NEXT</button>
+      </div>
+
+      ${
+        currentTool
+          ? `
+          <div class="sw-inspector is-bouncing">
+            <div class="sw-inspector-main">
+              <span class="sw-badge">${currentTool.level || 'TOOL'}</span>
+              <h3>${currentTool.name}</h3>
+              <div class="sw-role">${currentTool.role}</div>
+              <p>${currentTool.note}</p>
+            </div>
+            <div class="sw-inspector-counter">${String(activeSoftwareIdx + 1).padStart(2, '0')} / ${String(tools.length).padStart(2, '0')}</div>
+          </div>
+        `
+          : ''
+      }
+    </div>
+
+    <div class="skill-groups-grid">${skillColumnsHtml}</div>
+  `;
+
+  stage.addEventListener('pointerdown', () => {
+    lastFocusedSection = 'skills';
+  });
+
+  const prevOrb = document.getElementById('sw-prev-btn');
+  const nextOrb = document.getElementById('sw-next-btn');
+  if (prevOrb) prevOrb.addEventListener('click', () => stepSoftwareStrip(-1));
+  if (nextOrb) nextOrb.addEventListener('click', () => stepSoftwareStrip(1));
+
+  stage.querySelectorAll('.sw-icon-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      lastFocusedSection = 'skills';
+      activeSoftwareIdx = Number(btn.dataset.swIdx);
+      addStylePoints(5);
+      playSfx('slide');
+      renderSkillsNavigator();
+    });
+  });
+}
+
+// --- 9. FILTER BAR, PROJECT GRID & CONTACT ---
 function renderFilterBar(sectionKey) {
   const bar = document.querySelector(`.filter-bar[data-section="${sectionKey}"]`);
   const sectionData = portfolioData[sectionKey];
@@ -586,10 +913,10 @@ function renderSectionGrid(sectionKey) {
       const externalUrl = proj.galleryUrl || proj.pageUrl || proj.link || '';
       const isInternalPage = Boolean(proj.galleryUrl || proj.pageUrl);
       const linkLabel = proj.galleryUrl
-        ? 'OPEN SLIDES →'
+        ? 'OPEN SLIDES'
         : proj.pageUrl
-          ? 'OPEN PAGE →'
-          : 'VIEW LINK →';
+          ? 'OPEN PAGE'
+          : 'VIEW LINK';
 
       const linkHtml = externalUrl
         ? isInternalPage
@@ -655,7 +982,7 @@ function renderContactSection() {
   }
 }
 
-// --- 9. DESK, NAV, HUD, MUSIC & CLOCK ---
+// --- 10. DESK, NAV, HUD, MUSIC & CLOCK ---
 let isPlayingMusic = false;
 const vinylBtn = document.getElementById('item-music');
 const soundBtn = document.getElementById('sound-toggle-btn');
@@ -694,7 +1021,7 @@ document.querySelectorAll('.desk-item').forEach((item) => {
   item.addEventListener('click', () => {
     if (item.dataset.modal) openInfoModal(item.dataset.modal);
     else if (item.dataset.category === 'music') toggleMusicState();
-    else if (item.dataset.page) triggerCutAndNavigate(item.dataset.cut || 'GALLERY', item.dataset.page);
+    else if (item.dataset.page) triggerCutAndNavigate(item.dataset.cut || 'PAGE', item.dataset.page);
     else if (item.dataset.target) triggerCutAndScroll(item.dataset.cut || 'SCENE', item.dataset.target);
   });
 });
@@ -702,11 +1029,6 @@ document.querySelectorAll('.desk-item').forEach((item) => {
 document.querySelectorAll('.hud-nav a').forEach((link) => {
   link.addEventListener('click', (e) => {
     const href = link.getAttribute('href') || '';
-    if (link.id === 'nav-about-btn') {
-      e.preventDefault();
-      openInfoModal('about');
-      return;
-    }
     if (href.startsWith('#')) {
       e.preventDefault();
       triggerCutAndScroll(link.dataset.cut || link.textContent, href.slice(1));
@@ -810,6 +1132,8 @@ document.addEventListener('keydown', (e) => {
       stepSelector('photo', delta);
     } else if (lastFocusedSection === 'experimental') {
       stepSelector('experimental', delta);
+    } else if (lastFocusedSection === 'skills') {
+      stepSoftwareStrip(delta);
     } else {
       stepSpotlightCarousel('film', delta);
     }
@@ -817,12 +1141,15 @@ document.addEventListener('keydown', (e) => {
 });
 
 // --- INIT ---
-renderFilterBar('film');
-renderSpotlightCarousel('film', 'film-spotlight', 'FILM', 'next');
-renderInteractiveSelector('photo', 'photo-selector', 'PHOTO');
-renderInteractiveSelector('experimental', 'experimental-selector', 'EXPERIMENTAL');
-renderSectionGrid('film');
-renderSectionGrid('photo');
-renderSectionGrid('experimental');
-renderContactSection();
-openWelcomeModal();
+if (document.getElementById('film-spotlight')) {
+  renderFilterBar('film');
+  renderSpotlightCarousel('film', 'film-spotlight', 'FILM', 'next');
+  renderInteractiveSelector('photo', 'photo-selector', 'PHOTO');
+  renderInteractiveSelector('experimental', 'experimental-selector', 'EXPERIMENTAL');
+  renderSkillsNavigator();
+  renderSectionGrid('film');
+  renderSectionGrid('photo');
+  renderSectionGrid('experimental');
+  renderContactSection();
+  openWelcomeModal();
+}

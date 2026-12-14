@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About &amp; Dossier — Fatimah Nurul Latifah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Override warna teks agar nyaman dibaca di atas hitam-maroon */
+    .dossier-page .section-code,
+    .dossier-page .back-link,
+    .dossier-page .quote-caption,
+    .dossier-page .dossier-meta-box span,
+    .dossier-page .poster-slot-tag,
+    .dossier-page .quick-cue {
+      color: #ff7b47;
+    }
+
+    .dossier-hero {
+      padding-top: 34px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid #4a151b;
+      margin-bottom: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .dossier-hero h1 {
+      font-size: 46px;
+      text-transform: uppercase;
+      color: #f7f1eb;
+      line-height: 1;
+    }
+
+    .dossier-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 22px;
+      margin-bottom: 32px;
+    }
+
+    .dossier-panel {
+      background-color: #170a0c;
+      border: 1px solid #4e171e;
+      border-top: 3px solid #9e1624;
+      border-radius: 8px;
+      padding: 24px;
+    }
+
+    .dossier-panel h2 {
+      font-size: 28px;
+      color: #f7f1eb;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .dossier-bio {
+      font-size: 13px;
+      color: #dfd5ce;
+      margin-bottom: 14px;
+    }
+
+    .dossier-meta-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .dossier-meta-box {
+      background-color: #1f0d10;
+      border: 1px solid #44151b;
+      border-left: 3px solid #b52130;
+      border-radius: 6px;
+      padding: 11px 13px;
+    }
+
+    .dossier-meta-box span {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .quote-mark {
+      font-family: "Bebas Neue", "Oswald", Arial, sans-serif;
+      font-size: 48px;
+      line-height: 0.7;
+      color: #9e1624;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .quote-text {
+      font-family: "Oswald", Arial, sans-serif;
+      font-size: clamp(20px, 3vw, 27px);
+      font-weight: 500;
+      color: #f7f1eb;
+      letter-spacing: 0.02em;
+      margin-bottom: 10px;
+    }
+
+    .quote-caption {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .dossier-spotlight {
+      background-color: #16090b;
+      border: 1px solid #4e171e;
+      border-top: 3px solid #9e1624;
+      border-radius: 8px;
+      padding: 24px;
+    }
+
+    .dossier-spotlight .poster-slot.is-center {
+      border-color: #ff7b47;
+    }
+
+    .dossier-spotlight .poster-scrim {
+      border-left-color: #ff7b47;
+    }
+
+    .dossier-spotlight .deck-dot {
+      border-color: #ff7b47;
+    }
+
+    .dossier-spotlight .deck-dot.is-active {
+      background-color: #b52130;
+    }
+
+    .dossier-note-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      background-color: #1e0c0f;
+      border: 1px solid #44151b;
+      border-left: 3px solid #ff7b47;
+      border-radius: 6px;
+    }
+
+    .dossier-note-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #f7f1eb;
+    }
+
+    .dossier-note-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: #ff7b47;
+      margin-top: 2px;
+      margin-bottom: 6px;
+    }
+
+    .dossier-note-text {
+      font-size: 12px;
+      color: #dfd5ce;
+    }
+
+    .poster-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      text-align: center;
+      background: radial-gradient(circle at top, #381016 0%, #120709 80%);
+      font-family: "Bebas Neue", "Oswald", Arial, sans-serif;
+      font-size: 26px;
+      letter-spacing: 0.05em;
+      color: #ff7b47;
+    }
+
+    @media (max-width: 860px) {
+      .dossier-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="dossier-page">
+
+  <div class="cut-transition" id="cut-transition" aria-hidden="true">
+    <span class="cut-label" id="cut-label">CUT TO:</span>
+  </div>
+
+  <header class="top-hud">
+    <a href="index.html" class="brand-mark" data-cut="HOME // DESK">FATIMAH N. LATIFAH</a>
+    <nav class="hud-nav" aria-label="About page navigation">
+      <a href="index.html" data-cut="HOME // DESK">HOME</a>
+      <a href="index.html#section-film" data-cut="FILM &amp; VIDEO">FILM</a>
+      <a href="photography.html" data-cut="PHOTOGRAPHY REEL">PHOTOGRAPHY</a>
+      <a href="index.html#section-skills" data-cut="SOFTWARE &amp; SKILLS">SKILLS</a>
+      <a href="about.html" data-cut="CREW DOSSIER // ABOUT">ABOUT</a>
+      <a href="index.html#section-contact" data-cut="CONTACT">CONTACT</a>
+    </nav>
+    <div class="hud-controls">
+      <a href="index.html" class="hud-btn" data-cut="DESK SET">BACK TO DESK</a>
+    </div>
+  </header>
+
+  <main class="page-wrapper">
+    <section class="dossier-hero">
+      <div>
+        <a href="index.html" class="back-link" data-cut="HOME // DESK">BACK TO MAIN PORTFOLIO</a>
+        <span class="section-code">CREW PASS // PERSONAL DOSSIER</span>
+        <h1>About Fatimah Nurul Latifah</h1>
+      </div>
+      <div class="about-links" id="about-page-links"></div>
+    </section>
+
+    <section class="dossier-grid">
+      <article class="dossier-panel">
+        <span class="section-code">01 // PROFILE</span>
+        <h2>Story &amp; Set Approach</h2>
+        <p class="dossier-bio" id="about-bio-main"></p>
+        <p class="dossier-bio" id="about-bio-secondary"></p>
+        <div class="dossier-meta-list" id="about-meta-list"></div>
+      </article>
+
+      <article class="dossier-panel">
+        <span class="section-code">02 // PRODUCTION FOCUS</span>
+        <h2>What I Bring to Set</h2>
+        <p class="dossier-bio">
+          Comfortable moving between creative direction and hands-on production logistics—helping ideas stay emotionally clear while keeping schedules, call sheets, and crew workflows grounded.
+        </p>
+        <div class="dossier-meta-list" id="about-focus-list"></div>
+      </article>
+    </section>
+
+    <section class="quote-stage" aria-label="Personal quote">
+      <span class="quote-mark">“</span>
+      <p class="quote-text" id="about-quote-text"></p>
+      <span class="quote-caption" id="about-quote-caption"></span>
+    </section>
+
+    <!-- SECTION 03: FAVORITE FILMS CAROUSEL -->
+    <section class="reel-section" style="padding-top: 44px;">
+      <div class="section-header">
+        <div>
+          <span class="section-code">03 // SCREENING ROOM</span>
+          <h2>Favorite Films</h2>
+        </div>
+      </div>
+      <div class="dossier-spotlight" id="fav-films-carousel"></div>
+    </section>
+
+    <!-- SECTION 04: FAVORITE DIRECTORS CAROUSEL -->
+    <section class="reel-section" style="padding-top: 52px;">
+      <div class="section-header">
+        <div>
+          <span class="section-code">04 // DIRECTOR REFERENCES</span>
+          <h2>Favorite Directors</h2>
+        </div>
+      </div>
+      <div class="dossier-spotlight" id="fav-directors-carousel"></div>
+    </section>
+  </main>
+
+  <footer class="slate-footer">
+    <div class="footer-left">
+      <span>FATIMAH NURUL LATIFAH</span>
+      <span class="sep">•</span>
+      <span>CREW DOSSIER</span>
+    </div>
+    <button type="button" class="rewind-btn" id="rewind-top-btn">BACK TO TOP</button>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    (function initAboutPage() {
+      const p = portfolioData.profile;
+      const d = portfolioData.dossier;
+
+      const bioMainEl = document.getElementById('about-bio-main');
+      const bioSecEl = document.getElementById('about-bio-secondary');
+      const metaListEl = document.getElementById('about-meta-list');
+      const focusListEl = document.getElementById('about-focus-list');
+      const linksEl = document.getElementById('about-page-links');
+      const quoteTextEl = document.getElementById('about-quote-text');
+      const quoteCapEl = document.getElementById('about-quote-caption');
+
+      if (bioMainEl) bioMainEl.textContent = d.longBio;
+      if (bioSecEl) bioSecEl.textContent = d.secondaryBio;
+      if (linksEl) linksEl.innerHTML = buildProfileLinksHtml(p.links);
+
+      if (metaListEl && d.profileMeta) {
+        metaListEl.innerHTML = d.profileMeta
+          .map((m) => `<div class="dossier-meta-box"><span>${m.label}</span><strong>${m.value}</strong></div>`)
+          .join('');
+      }
+
+      if (focusListEl && d.setStrengths) {
+        focusListEl.innerHTML = d.setStrengths
+          .map((s) => `<div class="dossier-meta-box"><span>${s.label}</span><strong>${s.value}</strong></div>`)
+          .join('');
+      }
+
+      if (quoteTextEl) quoteTextEl.textContent = d.quote.text;
+      if (quoteCapEl) quoteCapEl.textContent = d.quote.caption;
+
+      const aboutDeckState = {
+        films: 0,
+        directors: 0
+      };
+      let activeAboutDeck = 'films';
+
+      function renderDossierArcDeck(deckKey, containerId, items, mapItem, slideDir = 'next') {
+        const container = document.getElementById(containerId);
+        if (!container || !items || !items.length) return;
+
+        const len = items.length;
+        let cur = aboutDeckState[deckKey] || 0;
+        if (cur >= len) cur = 0;
+        aboutDeckState[deckKey] = cur;
+
+        const half = Math.min(2, Math.floor((len - 1) / 2));
+        const slots = [];
+        for (let offset = -half; offset <= half; offset += 1) {
+          const idx = (cur + offset + len) % len;
+          slots.push({
+            data: mapItem(items[idx]),
+            idx,
+            offset,
+            isCenter: offset === 0
+          });
+        }
+
+        const active = mapItem(items[cur]);
+        const slideClass = slideDir === 'prev' ? 'is-sliding-prev' : 'is-sliding-next';
+
+        const dotsHtml = items
+          .map((raw, i) => {
+            const mapped = mapItem(raw);
+            return `<button type="button" class="deck-dot ${i === cur ? 'is-active' : ''}" data-dot-idx="${i}" aria-label="Select ${mapped.title}"></button>`;
+          })
+          .join('');
+
+        container.innerHTML = `
+          <div class="arc-deck ${slideClass}">
+            ${slots
+              .map((s) => {
+                const absOff = Math.abs(s.offset);
+                const rotDeg = s.offset * 7;
+                const shiftX = s.offset * 12;
+                const dropY = absOff === 0 ? 0 : absOff === 1 ? 18 : 32;
+                const scaleVal = absOff === 0 ? 1 : absOff === 1 ? 0.88 : 0.78;
+                const zIndex = 10 - absOff;
+                const dimOpacity = absOff === 0 ? 1 : absOff === 1 ? 0.78 : 0.55;
+
+                const visualHtml = s.data.image
+                  ? `<img src="${s.data.image}" alt="${s.data.title}" loading="lazy" onerror="this.style.display='none';">`
+                  : '';
+
+                return `
+                  <div
+                    class="poster-slot ${s.isCenter ? 'is-center' : 'is-side'}"
+                    data-idx="${s.idx}"
+                    style="
+                      --rot: ${rotDeg}deg;
+                      --tx: ${shiftX}%;
+                      --ty: ${dropY}px;
+                      --sc: ${scaleVal};
+                      z-index: ${zIndex};
+                      opacity: ${dimOpacity};
+                    "
+                  >
+                    <div class="poster-fallback">${s.data.title}</div>
+                    ${visualHtml}
+                    <div class="poster-scrim">
+                      <div class="poster-slot-tag">${s.data.kicker}</div>
+                      <div class="poster-slot-title">${s.data.title}</div>
+                    </div>
+                  </div>
+                `;
+              })
+              .join('')}
+          </div>
+
+          <div class="deck-indicator-row">
+            <div class="deck-dots">${dotsHtml}</div>
+            <span class="quick-cue">${String(cur + 1).padStart(2, '0')} / ${String(len).padStart(2, '0')} • TAP POSTER OR DOTS</span>
+          </div>
+
+          <div class="dossier-note-box is-bouncing">
+            <div class="dossier-note-title">${active.title}</div>
+            <div class="dossier-note-sub">${active.subtitle}</div>
+            <p class="dossier-note-text">${active.note}</p>
+          </div>
+        `;
+
+        container.addEventListener('pointerdown', () => {
+          activeAboutDeck = deckKey;
+        });
+
+        container.querySelectorAll('.poster-slot').forEach((slotEl) => {
+          slotEl.addEventListener('click', () => {
+            activeAboutDeck = deckKey;
+            const targetIdx = Number(slotEl.dataset.idx);
+            if (slotEl.classList.contains('is-center')) {
+              aboutDeckState[deckKey] = (cur + 1) % len;
+              playSfx('slide');
+              renderDossierArcDeck(deckKey, containerId, items, mapItem, 'next');
+              return;
+            }
+            const dir = targetIdx < cur ? 'prev' : 'next';
+            aboutDeckState[deckKey] = targetIdx;
+            playSfx('slide');
+            renderDossierArcDeck(deckKey, containerId, items, mapItem, dir);
+          });
+        });
+
+        container.querySelectorAll('.deck-dot').forEach((dotEl) => {
+          dotEl.addEventListener('click', () => {
+            activeAboutDeck = deckKey;
+            const targetIdx = Number(dotEl.dataset.dotIdx);
+            const dir = targetIdx < cur ? 'prev' : 'next';
+            aboutDeckState[deckKey] = targetIdx;
+            playSfx('slide');
+            renderDossierArcDeck(deckKey, containerId, items, mapItem, dir);
+          });
+        });
+      }
+
+      const mapFilm = (f) => ({
+        title: f.title,
+        kicker: f.year || 'FILM',
+        subtitle: f.subtitle,
+        image: f.poster,
+        note: f.note
+      });
+
+      const mapDirector = (dir) => ({
+        title: dir.name,
+        kicker: dir.tag || 'DIRECTOR',
+        subtitle: dir.subtitle,
+        image: dir.photo,
+        note: dir.note
+      });
+
+      renderDossierArcDeck('films', 'fav-films-carousel', d.favoriteFilms, mapFilm, 'next');
+      renderDossierArcDeck('directors', 'fav-directors-carousel', d.favoriteDirectors, mapDirector, 'next');
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        const delta = e.key === 'ArrowRight' ? 1 : -1;
+        const dir = delta < 0 ? 'prev' : 'next';
+        if (activeAboutDeck === 'directors') {
+          const len = d.favoriteDirectors.length;
+          aboutDeckState.directors = (aboutDeckState.directors + delta + len) % len;
+          playSfx('slide');
+          renderDossierArcDeck('directors', 'fav-directors-carousel', d.favoriteDirectors, mapDirector, dir);
+        } else {
+          const len = d.favoriteFilms.length;
+          aboutDeckState.films = (aboutDeckState.films + delta + len) % len;
+          playSfx('slide');
+          renderDossierArcDeck('films', 'fav-films-carousel', d.favoriteFilms, mapFilm, dir);
+        }
+      });
+
+      const rewindBtn = document.getElementById('rewind-top-btn');
+      if (rewindBtn) {
+        rewindBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+      }
+    })();
+  </script>
+</body>
+</html>
