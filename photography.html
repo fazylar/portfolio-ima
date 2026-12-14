@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photography Slides — Fatimah Nurul Latifah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .series-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .reel-block {
+      background-color: #170a0c;
+      border: 1px solid #52161e;
+      border-top: 3px solid #d92638;
+      border-radius: 8px;
+      padding: 22px;
+    }
+
+    .reel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .reel-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      color: #ff6b4a;
+      letter-spacing: 0.1em;
+    }
+
+    .reel-title {
+      font-family: "Bebas Neue", "Oswald", Arial, sans-serif;
+      font-size: 28px;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      margin-top: 2px;
+    }
+
+    .reel-counter {
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffffff;
+      background-color: #d92638;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      height: clamp(280px, 60vh, 540px);
+      background-color: #0a0506;
+      border: 1px solid #3d1117;
+      border-radius: 6px;
+      overflow: hidden;
+      user-select: none;
+      touch-action: pan-y;
+      cursor: grab;
+    }
+
+    .stage-wrap:active {
+      cursor: grabbing;
+    }
+
+    .stage-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+    }
+
+    @keyframes photoBounceNext {
+      0% {
+        opacity: 0.25;
+        transform: translateX(42px) scale(0.96);
+      }
+      65% {
+        opacity: 1;
+        transform: translateX(-8px) scale(1.012);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
+
+    @keyframes photoBouncePrev {
+      0% {
+        opacity: 0.25;
+        transform: translateX(-42px) scale(0.96);
+      }
+      65% {
+        opacity: 1;
+        transform: translateX(8px) scale(1.012);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
+
+    .stage-wrap img.is-slide-next {
+      animation: photoBounceNext 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .stage-wrap img.is-slide-prev {
+      animation: photoBouncePrev 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .stage-hint {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #f6efe9;
+      background-color: rgba(14, 6, 7, 0.88);
+      padding: 5px 10px;
+      border-radius: 4px;
+      border: 1px solid #6e1821;
+      pointer-events: none;
+    }
+
+    .reel-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .reel-note {
+      font-size: 12px;
+      color: #dfd0d2;
+      max-width: 640px;
+    }
+
+    .reel-note strong {
+      color: #ffffff;
+    }
+
+    .reel-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filmstrip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-top: 14px;
+      margin-top: 14px;
+      border-top: 1px solid #360e13;
+      scrollbar-width: thin;
+    }
+
+    .strip-thumb {
+      flex: 0 0 84px;
+      height: 54px;
+      padding: 0;
+      border: 2px solid #381015;
+      border-radius: 4px;
+      background-color: #0b0607;
+      overflow: hidden;
+      cursor: pointer;
+      opacity: 0.6;
+      transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .strip-thumb:hover {
+      opacity: 0.92;
+      transform: translateY(-3px);
+    }
+
+    .strip-thumb.is-active {
+      opacity: 1;
+      border-color: #ff5a2c;
+      transform: translateY(-2px);
+    }
+
+    .strip-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .lightbox-img {
+      width: 100%;
+      max-height: 62vh;
+      object-fit: contain;
+      display: block;
+      background-color: #0a0506;
+      border: 1px solid #47141a;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-hud">
+    <a href="index.html" class="brand-mark">FATIMAH N. LATIFAH</a>
+    <nav class="hud-nav" aria-label="Gallery navigation">
+      <a href="index.html">HOME</a>
+      <a href="index.html#section-film">FILM</a>
+      <a href="photography.html">PHOTOGRAPHY</a>
+      <a href="index.html#section-experimental">EXPERIMENTAL</a>
+      <a href="index.html#section-contact">CONTACT</a>
+    </nav>
+    <div class="hud-controls">
+      <a href="index.html" class="hud-btn">← BACK TO DESK</a>
+    </div>
+  </header>
+
+  <main class="page-wrapper">
+    <section class="gallery-hero">
+      <a href="index.html" class="back-link">← BACK TO MAIN PORTFOLIO</a>
+      <span class="section-code">SCENE 02 // INTERACTIVE CONTACT REEL</span>
+      <h1>Photography Slides</h1>
+      <p class="gallery-lead">
+        Click the frame, drag/swipe, or use ← / → arrow keys to flip through each series. Click any thumbnail on the filmstrip to jump directly, or click ZOOM for full-screen view.
+      </p>
+      <div class="filter-bar" id="gallery-filter-bar" style="margin-top: 16px;"></div>
+    </section>
+
+    <section class="series-stack" id="series-stack"></section>
+  </main>
+
+  <footer class="slate-footer">
+    <div class="footer-left">
+      <span>FATIMAH NURUL LATIFAH</span>
+      <span class="sep">•</span>
+      <span>PHOTOGRAPHY REEL</span>
+    </div>
+    <button type="button" class="rewind-btn" id="rewind-top-btn">BACK TO TOP ↑</button>
+  </footer>
+
+  <!-- Full-size Lightbox Modal -->
+  <div class="modal-overlay" id="lightbox-overlay" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="modal-box">
+      <button type="button" class="close-btn" id="lightbox-close-btn" aria-label="Close preview">&times;</button>
+      <span class="modal-kicker" id="lightbox-kicker">STILL PREVIEW</span>
+      <h2 id="lightbox-title">Photo Title</h2>
+      <img src="" alt="" class="lightbox-img" id="lightbox-img">
+      <p class="modal-bio" id="lightbox-caption"></p>
+      <div id="lightbox-extra-link"></div>
+    </div>
+  </div>
+
+  <script>
+    const photoSeries = [
+      {
+        id: 'hear-u-smile',
+        roll: 'ROLL 01 // MUSIC CAMPAIGN',
+        category: 'MUSIC CAMPAIGN',
+        title: 'Campaign Photoshoot "Hear U Smile" by Adrieldriel',
+        slides: [
+          { src: 'assets/photography/hear-u-smile/best-hearusmile.jpeg', title: 'Take 00', note: 'Late-night phone call mood & warm light.', externalUrl: '' },
+          { src: 'assets/photography/hear-u-smile/01.jpeg', title: 'Take 01', note: 'Late-night phone call mood & warm light.', externalUrl: '' },
+          { src: 'assets/photography/hear-u-smile/02.jpeg', title: 'Take 02', note: '', externalUrl: '' },
+          { src: 'assets/photography/hear-u-smile/03.jpeg', title: 'Take 03', note: '', externalUrl: '' },
+          { src: 'assets/photography/hear-u-smile/04.jpeg', title: 'Take 04', note: '', externalUrl: '' },
+          { src: 'assets/photography/hear-u-smile/05.jpeg', title: 'Take 05', note: '', externalUrl: '' },
+          { src: 'assets/photography/hear-u-smile/06.jpeg', title: 'Take 06', note: '', externalUrl: '' },
+          { src: 'assets/photography/hear-u-smile/07.jpeg', title: 'Take 07', note: '', externalUrl: '' },
+          { src: 'assets/photography/hear-u-smile/08.jpeg', title: 'Take 08', note: '', externalUrl: '' },
+          { src: 'assets/photography/hear-u-smile/09.jpeg', title: 'Take 09', note: '', externalUrl: '' },
+          { src: 'assets/photography/hear-u-smile/10.jpeg', title: 'Take 10', note: '', externalUrl: '' },
+          { src: 'assets/photography/hear-u-smile/11.jpeg', title: 'Take 11', note: '', externalUrl: '' },
+          { src: 'assets/photography/hear-u-smile/12.jpeg', title: 'Take 12', note: '', externalUrl: '' },
+          { src: 'assets/photography/hear-u-smile/13.jpeg', title: 'Take 13', note: '', externalUrl: '' },
+          { src: 'assets/photography/hear-u-smile/14.jpeg', title: 'Take 14', note: '', externalUrl: '' }
+        ]
+      },
+      {
+        id: 'red-string-of-fate',
+        roll: 'ROLL 02 // EDITORIAL',
+        category: 'EDITORIAL',
+        title: 'Red String of Fate',
+        slides: [
+          { src: 'assets/photography/red-string-of-fate/best-redstringoffate.JPG', title: 'Frame A', note: 'Editorial still.', externalUrl: '' },
+          { src: 'assets/photography/red-string-of-fate/01.JPG', title: 'Frame B', note: 'Editorial still.', externalUrl: '' },
+          { src: 'assets/photography/red-string-of-fate/02.JPG', title: 'Frame C', note: '', externalUrl: '' },
+          { src: 'assets/photography/red-string-of-fate/03.JPG', title: 'Frame D', note: '', externalUrl: '' },
+          { src: 'assets/photography/red-string-of-fate/04.JPG', title: 'Frame E', note: '', externalUrl: '' },
+          { src: 'assets/photography/red-string-of-fate/05.JPG', title: 'Frame F', note: '', externalUrl: '' },
+          { src: 'assets/photography/red-string-of-fate/06.JPG', title: 'Frame G', note: '', externalUrl: '' },
+          { src: 'assets/photography/red-string-of-fate/07.JPG', title: 'Frame H', note: '', externalUrl: '' },
+          { src: 'assets/photography/red-string-of-fate/08.JPG', title: 'Frame I', note: '', externalUrl: '' },
+          { src: 'assets/photography/red-string-of-fate/09.JPG', title: 'Frame J', note: '', externalUrl: '' },
+          { src: 'assets/photography/red-string-of-fate/10.JPG', title: 'Frame K', note: '', externalUrl: '' },
+          { src: 'assets/photography/red-string-of-fate/11.JPG', title: 'Frame L', note: '', externalUrl: '' },
+          { src: 'assets/photography/red-string-of-fate/12.JPG', title: 'Frame M', note: '', externalUrl: '' },
+          { src: 'assets/photography/red-string-of-fate/13.JPG', title: 'Frame N', note: '', externalUrl: '' },
+          { src: 'assets/photography/red-string-of-fate/14.JPG', title: 'Frame O', note: '', externalUrl: '' },
+          { src: 'assets/photography/red-string-of-fate/15.JPG', title: 'Frame P', note: '', externalUrl: '' },
+          { src: 'assets/photography/red-string-of-fate/16.JPG', title: 'Frame Q', note: '', externalUrl: '' },
+          { src: 'assets/photography/red-string-of-fate/17.JPG', title: 'Frame R', note: '', externalUrl: '' },
+          { src: 'assets/photography/red-string-of-fate/18.JPG', title: 'Frame S', note: '', externalUrl: '' },
+          { src: 'assets/photography/red-string-of-fate/19.JPG', title: 'Frame T', note: '', externalUrl: '' },
+          { src: 'assets/photography/red-string-of-fate/20.JPG', title: 'Frame U', note: '', externalUrl: '' }
+        ]
+      },
+      {
+        id: 'teh-botol',
+        roll: 'ROLL 03 // COMMERCIAL',
+        category: 'COMMERCIAL',
+        title: 'Teh Botol Commercial Photoshoot',
+        slides: [
+          { src: 'assets/photography/teh-botol/01.JPG', title: 'Shot 01', note: 'Commercial product & campaign still.', externalUrl: '' },
+          { src: 'assets/photography/teh-botol/02.JPG', title: 'Shot 02', note: '', externalUrl: '' },
+          { src: 'assets/photography/teh-botol/03.JPG', title: 'Shot 03', note: '', externalUrl: '' },
+          { src: 'assets/photography/teh-botol/04.JPG', title: 'Shot 04', note: '', externalUrl: '' },
+          { src: 'assets/photography/teh-botol/05.JPG', title: 'Shot 05', note: '', externalUrl: '' },
+          { src: 'assets/photography/teh-botol/best-tehbotol.JPG', title: 'Shot 06', note: '', externalUrl: '' },
+          { src: 'assets/photography/teh-botol/07.JPG', title: 'Shot 07', note: '', externalUrl: '' },
+          { src: 'assets/photography/teh-botol/08.JPG', title: 'Shot 08', note: '', externalUrl: '' },
+          { src: 'assets/photography/teh-botol/09.JPG', title: 'Shot 09', note: '', externalUrl: '' }
+        ]
+      }
+    ];
+
+    const filters = ['ALL', 'MUSIC CAMPAIGN', 'EDITORIAL', 'COMMERCIAL'];
+    const params = new URLSearchParams(window.location.search);
+    const initialSet = params.get('set') || '';
+
+    let activeCategory = 'ALL';
+    let activeSeriesId = initialSet || photoSeries[0].id;
+    const slideIndexes = {};
+    const slideControllers = {};
+
+    photoSeries.forEach((s) => {
+      slideIndexes[s.id] = 0;
+    });
+
+    const filterBarEl = document.getElementById('gallery-filter-bar');
+    const stackEl = document.getElementById('series-stack');
+
+    function getVisibleSeries() {
+      return photoSeries.filter((s) => {
+        const matchesSet = !initialSet || s.id === initialSet;
+        const matchesCat = activeCategory === 'ALL' || s.category === activeCategory;
+        return matchesSet && matchesCat;
+      });
+    }
+
+    function renderFilters() {
+      if (!filterBarEl) return;
+      const showAllBtn = initialSet
+        ? `<a class="filter-btn" href="photography.html">SHOW ALL SERIES</a>`
+        : '';
+
+      const catBtns = filters
+        .map((cat) => {
+          const active = activeCategory === cat ? 'is-active' : '';
+          return `<button type="button" class="filter-btn ${active}" data-cat="${cat}">${cat}</button>`;
+        })
+        .join('');
+
+      filterBarEl.innerHTML = showAllBtn + catBtns;
+
+      filterBarEl.querySelectorAll('button[data-cat]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.cat;
+          renderFilters();
+          renderSeries();
+        });
+      });
+    }
+
+    const lightboxOverlay = document.getElementById('lightbox-overlay');
+    const lightboxCloseBtn = document.getElementById('lightbox-close-btn');
+    const lightboxKicker = document.getElementById('lightbox-kicker');
+    const lightboxTitle = document.getElementById('lightbox-title');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const lightboxExtraLink = document.getElementById('lightbox-extra-link');
+
+    function openLightbox(series, slide) {
+      if (!lightboxOverlay || !slide) return;
+      lightboxKicker.textContent = `${series.category} // ${series.title}`;
+      lightboxTitle.textContent = slide.title;
+      lightboxImg.src = slide.src;
+      lightboxImg.alt = slide.title;
+      lightboxCaption.textContent = slide.note || series.title;
+      lightboxExtraLink.innerHTML = slide.externalUrl
+        ? `<a class="card-link" href="${slide.externalUrl}" target="_blank" rel="noopener noreferrer">OPEN EXTERNAL LINK →</a>`
+        : '';
+      lightboxOverlay.classList.add('is-active');
+    }
+
+    function closeLightbox() {
+      if (lightboxOverlay) lightboxOverlay.classList.remove('is-active');
+    }
+
+    if (lightboxCloseBtn) lightboxCloseBtn.addEventListener('click', closeLightbox);
+    if (lightboxOverlay) {
+      lightboxOverlay.addEventListener('click', (e) => {
+        if (e.target === lightboxOverlay) closeLightbox();
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeLightbox();
+        return;
+      }
+      if (lightboxOverlay && lightboxOverlay.classList.contains('is-active')) return;
+
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        const ctrl = slideControllers[activeSeriesId];
+        if (ctrl) {
+          e.preventDefault();
+          ctrl.step(e.key === 'ArrowRight' ? 1 : -1);
+        }
+      }
+    });
+
+    function renderSeries() {
+      if (!stackEl) return;
+      const visible = getVisibleSeries();
+      Object.keys(slideControllers).forEach((k) => delete slideControllers[k]);
+
+      if (!visible.length) {
+        stackEl.innerHTML = `<p style="color:#a99d90;font-size:13px;">No photo series available for this filter.</p>`;
+        return;
+      }
+
+      if (!visible.some((s) => s.id === activeSeriesId)) {
+        activeSeriesId = visible[0].id;
+      }
+
+      stackEl.innerHTML = '';
+
+      visible.forEach((series) => {
+        const slides = series.slides || [];
+        let idx = slideIndexes[series.id] || 0;
+        if (idx >= slides.length) idx = 0;
+        slideIndexes[series.id] = idx;
+
+        const totalStr = String(slides.length).padStart(2, '0');
+        const current = slides[idx];
+
+        const block = document.createElement('article');
+        block.className = 'reel-block';
+
+        const thumbsHtml = slides
+          .map((s, i) => {
+            const activeClass = i === idx ? 'is-active' : '';
+            return `
+              <button type="button" class="strip-thumb ${activeClass}" data-index="${i}" aria-label="Go to ${s.title}">
+                <img src="${s.src}" alt="${s.title}" loading="lazy">
+              </button>
+            `;
+          })
+          .join('');
+
+        block.innerHTML = `
+          <div class="reel-header">
+            <div>
+              <span class="reel-kicker">${series.roll || series.category}</span>
+              <h2 class="reel-title">${series.title}</h2>
+            </div>
+            <span class="reel-counter">${String(idx + 1).padStart(2, '0')} / ${totalStr}</span>
+          </div>
+
+          ${
+            current
+              ? `
+                <div class="stage-wrap" title="Click or drag to slide">
+                  <img src="${current.src}" alt="${current.title}">
+                  <span class="stage-hint">CLICK / DRAG / ← →</span>
+                </div>
+                <div class="reel-bar">
+                  <div class="reel-note">
+                    <strong>${current.title}</strong>${current.note ? ` — ${current.note}` : ''}
+                  </div>
+                  <div class="reel-actions">
+                    <button type="button" class="filter-btn zoom-btn">ZOOM</button>
+                  </div>
+                </div>
+                <div class="filmstrip">${thumbsHtml}</div>
+              `
+              : `<p style="color:#a99d90;font-size:12px;">Add photos to the slides array.</p>`
+          }
+        `;
+
+        block.addEventListener('pointerdown', () => {
+          activeSeriesId = series.id;
+        });
+
+        if (current && slides.length > 0) {
+          const stageImg = block.querySelector('.stage-wrap img');
+          const counterEl = block.querySelector('.reel-counter');
+          const noteEl = block.querySelector('.reel-note');
+          const thumbEls = block.querySelectorAll('.strip-thumb');
+          const zoomBtn = block.querySelector('.zoom-btn');
+          const stage = block.querySelector('.stage-wrap');
+
+          const updateSlide = (nextIdx, dir = 'next') => {
+            const wrappedIdx = (nextIdx + slides.length) % slides.length;
+            const prevIdx = slideIndexes[series.id];
+            slideIndexes[series.id] = wrappedIdx;
+            const nextSlide = slides[wrappedIdx];
+
+            if (counterEl) {
+              counterEl.textContent = `${String(wrappedIdx + 1).padStart(2, '0')} / ${totalStr}`;
+            }
+
+            if (noteEl) {
+              noteEl.innerHTML = `<strong>${nextSlide.title}</strong>${nextSlide.note ? ` — ${nextSlide.note}` : ''}`;
+            }
+
+            if (stageImg) {
+              const resolvedDir =
+                dir === 'auto'
+                  ? wrappedIdx >= prevIdx
+                    ? 'next'
+                    : 'prev'
+                  : dir;
+              stageImg.src = nextSlide.src;
+              stageImg.alt = nextSlide.title;
+              stageImg.classList.remove('is-slide-next', 'is-slide-prev');
+              void stageImg.offsetWidth;
+              stageImg.classList.add(resolvedDir === 'prev' ? 'is-slide-prev' : 'is-slide-next');
+            }
+
+            thumbEls.forEach((thumb, i) => {
+              thumb.classList.toggle('is-active', i === wrappedIdx);
+            });
+          };
+
+          slideControllers[series.id] = {
+            step: (delta) => updateSlide(slideIndexes[series.id] + delta, delta < 0 ? 'prev' : 'next')
+          };
+
+          if (zoomBtn) {
+            zoomBtn.addEventListener('click', () => openLightbox(series, slides[slideIndexes[series.id]]));
+          }
+
+          if (stage) {
+            let startX = null;
+            let dragged = false;
+            stage.addEventListener('pointerdown', (e) => {
+              activeSeriesId = series.id;
+              startX = e.clientX;
+              dragged = false;
+            });
+            stage.addEventListener('pointermove', (e) => {
+              if (startX !== null && Math.abs(e.clientX - startX) > 10) {
+                dragged = true;
+              }
+            });
+            stage.addEventListener('pointerup', (e) => {
+              if (startX === null) return;
+              const diff = e.clientX - startX;
+              startX = null;
+              if (Math.abs(diff) > 45) {
+                if (diff < 0) updateSlide(slideIndexes[series.id] + 1, 'next');
+                else updateSlide(slideIndexes[series.id] - 1, 'prev');
+              } else if (!dragged) {
+                updateSlide(slideIndexes[series.id] + 1, 'next');
+              }
+            });
+          }
+
+          thumbEls.forEach((thumb) => {
+            thumb.addEventListener('click', () => {
+              activeSeriesId = series.id;
+              updateSlide(Number(thumb.dataset.index), 'auto');
+            });
+          });
+        }
+
+        stackEl.appendChild(block);
+      });
+    }
+
+    const rewindBtn = document.getElementById('rewind-top-btn');
+    if (rewindBtn) {
+      rewindBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    renderFilters();
+    renderSeries();
+  </script>
+</body>
+</html>

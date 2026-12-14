@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fatimah Nurul Latifah — Film &amp; Photography</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Viewfinder Overlay (REC mode) -->
+  <div class="viewfinder-overlay" id="viewfinder-overlay" aria-hidden="true">
+    <div class="vf-corner vf-tl"></div>
+    <div class="vf-corner vf-tr"></div>
+    <div class="vf-corner vf-bl"></div>
+    <div class="vf-corner vf-br"></div>
+    <div class="vf-center-reticle">+</div>
+    <div class="vf-hud-top">
+      <span class="rec-dot">● REC</span>
+      <span>24FPS // 4K</span>
+    </div>
+    <div class="vf-hud-bottom">
+      <span id="timecode-display">00:00:00:00</span>
+      <span>SET // DESK REEL</span>
+    </div>
+  </div>
+
+  <!-- Letterbox Cinema Bars -->
+  <div class="cinema-bars" id="cinema-bars" aria-hidden="true"></div>
+
+  <!-- CUT TO Transition Flash -->
+  <div class="cut-transition" id="cut-transition" aria-hidden="true">
+    <span class="cut-label" id="cut-label">CUT TO:</span>
+  </div>
+
+  <!-- Top Navigation & HUD Bar -->
+  <header class="top-hud">
+    <a href="#desk-hero" class="brand-mark" data-cut="HOME // DESK">FATIMAH N. LATIFAH</a>
+
+    <nav class="hud-nav" aria-label="Main navigation">
+      <a href="#desk-hero" data-cut="HOME">HOME</a>
+      <a href="#section-film" data-cut="FILM &amp; VIDEO">FILM</a>
+      <a href="photography.html" data-cut="PHOTOGRAPHY REEL">PHOTOGRAPHY</a>
+      <a href="#section-experimental" data-cut="EXPERIMENTAL WORKS">EXPERIMENTAL</a>
+      <a href="#about-modal" id="nav-about-btn">ABOUT</a>
+      <a href="#section-contact" data-cut="CONTACT">CONTACT</a>
+    </nav>
+
+    <div class="hud-controls">
+      <button type="button" class="hud-btn" id="rec-toggle-btn" aria-pressed="false">
+        <span class="dot"></span> REC
+      </button>
+      <button type="button" class="hud-btn" id="cine-toggle-btn" aria-pressed="false">
+        2.39:1
+      </button>
+      <button type="button" class="hud-btn" id="sound-toggle-btn" aria-pressed="false">
+        SOUND: OFF
+      </button>
+    </div>
+  </header>
+
+  <div class="scroll-reel-bar" id="scroll-reel-bar" aria-hidden="true"></div>
+
+  <main class="page-wrapper">
+
+    <!-- HERO: 2D Interactive Desk -->
+    <section id="desk-hero" class="desk-section">
+      <div class="desk-container">
+        <img src="assets/desk-bg.svg" alt="Desk Background" class="desk-bg">
+
+        <button type="button" class="desk-item" id="item-film" data-target="section-film" data-cut="FILM &amp; VIDEO" aria-label="Film Projects">
+          <img src="assets/clapperboard.svg" alt="Clapperboard">
+          <span class="tooltip">Film &amp; Video</span>
+        </button>
+
+        <!-- Laptop: tetap tampil di meja tapi non-interaktif -->
+        <div class="desk-item desk-prop" id="item-design" aria-hidden="true">
+          <img src="assets/laptop.svg" alt="">
+        </div>
+
+        <button type="button" class="desk-item" id="item-about" data-modal="about" aria-label="About Me &amp; CV">
+          <img src="assets/id-card.svg" alt="ID Card">
+          <span class="tooltip">About, CV &amp; Links</span>
+        </button>
+
+        <button type="button" class="desk-item" id="item-guide" data-modal="guide" aria-label="How to Explore">
+          <img src="assets/question.svg" alt="Guide">
+          <span class="tooltip">Web Guide</span>
+        </button>
+
+        <button type="button" class="desk-item" id="item-photo" data-page="photography.html" data-cut="PHOTOGRAPHY" aria-label="Photography">
+          <img src="assets/camera.svg" alt="Camera">
+          <span class="tooltip">Photography Slides</span>
+        </button>
+
+        <button type="button" class="desk-item" id="item-game" data-target="section-experimental" data-cut="EXPERIMENTAL WORKS" aria-label="Experimental Works">
+          <img src="assets/boardgame.svg" alt="Board Game">
+          <span class="tooltip">Experimental &amp; Design</span>
+        </button>
+
+        <button type="button" class="desk-item" id="item-music" data-category="music" aria-label="Play Music">
+          <img src="assets/vinyl.svg" alt="Vinyl">
+          <span class="tooltip">Play Music</span>
+        </button>
+      </div>
+
+      <div class="desk-subbar">
+        <span>CLICK ANY OBJECT ON THE DESK OR USE ← / → ARROWS TO FLIP REELS</span>
+        <span class="desk-hint">[VINYL] PLAY MUSIC • [CAMERA] PHOTOGRAPHY SLIDES</span>
+      </div>
+    </section>
+
+    <!-- SECTION 01: FILM & VIDEO (Interactive Spotlight Carousel) -->
+    <section id="section-film" class="reel-section">
+      <div class="section-header">
+        <div>
+          <span class="section-code">SCENE 01 // MOTION REEL</span>
+          <h2>Film &amp; Video</h2>
+        </div>
+        <div class="filter-bar" data-section="film"></div>
+      </div>
+
+      <div class="spotlight-stage" id="film-spotlight"></div>
+      <div class="project-grid" id="grid-film"></div>
+    </section>
+
+    <!-- SECTION 02: PHOTOGRAPHY (Interactive Series Strip + Slide Link) -->
+    <section id="section-photo" class="reel-section">
+      <div class="section-header">
+        <div>
+          <span class="section-code">SCENE 02 // PHOTOGRAPHY SLIDES</span>
+          <h2>Photography</h2>
+        </div>
+        <div class="filter-bar">
+          <a href="photography.html" class="filter-btn is-active">OPEN ALL SLIDES →</a>
+        </div>
+      </div>
+
+      <div class="spotlight-stage" id="photo-selector"></div>
+      <div class="project-grid" id="grid-photo"></div>
+    </section>
+
+    <!-- SECTION 03: EXPERIMENTAL & DESIGN WORKS (Interactive Selector Stage) -->
+    <section id="section-experimental" class="reel-section">
+      <div class="section-header">
+        <div>
+          <span class="section-code">SCENE 03 // EXPERIMENTAL &amp; DESIGN ARCHIVE</span>
+          <h2>Experimental &amp; Design</h2>
+        </div>
+      </div>
+
+      <div class="spotlight-stage" id="experimental-selector"></div>
+      <div class="project-grid" id="grid-experimental"></div>
+    </section>
+
+    <!-- SECTION 04: CONTACT & PROFILES -->
+    <section id="section-contact" class="reel-section contact-section">
+      <div class="section-header">
+        <div>
+          <span class="section-code">SCENE 04 // WRAP &amp; INQUIRIES</span>
+          <h2>Contact &amp; Profiles</h2>
+        </div>
+      </div>
+      <div class="about-card">
+        <div class="about-main">
+          <h3>Fatimah Nurul Latifah</h3>
+          <p class="about-role">Film &amp; Photography • Directing, Producing, Production &amp; Visual Storytelling</p>
+          <p class="about-bio">
+            Open for collaborations in film production, campaign videos, editorial/commercial photography sessions, visual art direction, and design.
+          </p>
+          <div class="contact-direct" id="contact-direct"></div>
+        </div>
+        <div class="about-links" id="contact-links"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Style Rank HUD -->
+  <aside class="rank-hud" aria-label="Style rank meter">
+    <span class="rank-caption">STYLE RANK</span>
+    <strong class="rank-value" id="rank-value">TAKE 01</strong>
+    <span class="rank-xp" id="rank-xp">00 PTS</span>
+  </aside>
+
+  <!-- Footer -->
+  <footer class="slate-footer">
+    <div class="footer-left">
+      <span>FATIMAH NURUL LATIFAH</span>
+      <span class="sep">•</span>
+      <span id="live-clock">JKT / WIB --:--:--</span>
+    </div>
+    <button type="button" class="rewind-btn" id="rewind-top-btn">REWIND TO TOP ↑</button>
+  </footer>
+
+  <!-- Pop-up Modal -->
+  <div class="modal-overlay" id="info-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
+    <div class="modal-box" id="info-modal-box">
+      <button type="button" class="close-btn" id="info-close-btn" aria-label="Close modal">&times;</button>
+      <div id="info-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Background Audio -->
+  <audio id="bg-music" src="assets/song.mp3" loop preload="auto"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
